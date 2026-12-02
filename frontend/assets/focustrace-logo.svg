@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 160" role="img" aria-labelledby="title">
+  <title id="title">FocusTrace</title>
+  <g fill="none" stroke="#061d38" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 50V20h32M126 20h32v30M14 110v30h32M126 140h32v-30"/>
+    <path d="M14 96h48c25 0 25-28 53-28h56"/>
+  </g>
+  <circle cx="184" cy="68" r="14" fill="#d7541b"/>
+  <text x="228" y="119" fill="#061d38" font-family="Arial, sans-serif" font-size="106" font-weight="700" letter-spacing="-5">FocusTrace</text>
+</svg>

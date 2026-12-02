@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT))
 from frontend.dashboard_data import (SessionFiles, chart, clock, live_band_chart_data, live_band_chart_spec, live_chart_data, live_chart_spec, live_score_display, live_score_unavailable_reason, lower_20_score, overlap, review_range_options, score, score_band, score_band_label, suggestion_phase, sort_review_transcripts,
                                      suggestion_anchors, suggestion_in_range)
 
-st.set_page_config(page_title='교수자 대시보드', page_icon='📊', layout='wide')
+st.set_page_config(page_title='FocusTrace | 교수자 대시보드', page_icon='📊', layout='wide')
 files = SessionFiles(os.environ.get('LECTURER_SESSION_DIR', str(Path.home() / 'lecturer_dashboard' / 'sessions')))
 for key, value in {'page':'세션 시작 준비','live':None,'review':None,'saved_sid':None,'hidden_suggestions':set(),
                    'assistant':None,'assistant_error':None,'material_cache':{},'material_index':None,
@@ -125,7 +125,8 @@ def persist_live():
 
 persist_live()
 with st.sidebar:
-    st.subheader('교수자 수업 도우미')
+    st.image(ROOT / 'frontend' / 'assets' / 'focustrace-logo.svg', width='stretch', alt='FocusTrace 로고')
+    st.caption('교수자 수업 도우미')
     for name in ['세션 시작 준비','라이브 세션','사후 검토']:
         if st.button(name, use_container_width=True, type='primary' if st.session_state.page == name else 'secondary'):
             navigate(name)
