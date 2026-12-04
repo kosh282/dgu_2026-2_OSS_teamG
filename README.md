@@ -198,4 +198,4 @@ video_recognition/.venv/Scripts/python.exe -B -m unittest discover -s experiment
 
 CI 검사는 실제 카메라·수업 창·마이크, 외부 AI API, 실제 수업 성능을 검증하지 않습니다. 장치·API 환경 검증은 별도로 기록해야 합니다.
 
-전체 코드 검토의 수정 내역, 우선순위와 검증 한계는 [코드베이스 검토 보고서](docs/codebase-review.md)를 참고하세요.
+[공통 계약 예시 JSON](공유용_데이터_계약/examples/session.json)을 프런트에 가져와 사후 검토 화면을 살펴볼 수 있습니다. 실제 장치 점검 항목은 [통합 검증 절차](integration/validation.md)를 참고하세요.

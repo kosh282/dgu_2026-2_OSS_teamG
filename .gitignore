@@ -9,3 +9,8 @@ sherpa_stt/
 # 내부 검토 문서
 docs/live-dashboard-review.md
 docs/codebase-review.md
+/docs/submission-prompt.md
+
+# 로컬 실행 결과
+/class-test.json
+/session.json

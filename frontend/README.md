@@ -132,4 +132,4 @@ python -m unittest discover -s frontend/tests -v
 
 영상 분석은 얼굴 머리 각도·눈 상태 기반 Gaussian만 사용하며 Legacy/Huang과 상체 pose 측정·표시는 제거했습니다. 재식별과 위치 트랙별 다인 계산, 익명 그룹 집계 저장은 유지합니다.
 
-라이브 카드 재배치와 도구 전환의 재현·검증 범위는 [라이브 대시보드 검토](../docs/live-dashboard-review.md)를 참고하세요.
+사후 검토의 JSON 가져오기는 [공통 계약 예시](../공유용_데이터_계약/examples/session.json)로 확인할 수 있습니다.
