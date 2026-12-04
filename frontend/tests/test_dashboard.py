@@ -146,6 +146,15 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(data[data['kind']=='score']['value'].tolist(), [100, 87, 63])
         self.assertEqual(data[data['kind']=='current']['value'].tolist(), [display['value']])
 
+    def test_live_chart_extends_latest_observation_to_current_time(self):
+        windows = [dict(event_id='a', start_ms=0, end_ms=5000,
+                        payload={'model_output': {'value': 82}}, quality={'status':'valid'})]
+        display = live_score_display(windows, 7000, running=True, model_enabled=True, model_status='running')
+        data = live_chart_data(windows, [], 7000, display_score=display)
+        live = data[data['kind'] == 'live'].iloc[0]
+        self.assertEqual((live['time'], live['end'], live['value']), (5, 7, 82))
+        self.assertEqual(windows[0]['end_ms'], 5000)
+
     def test_live_chart_orders_final_scores_by_window_end(self):
         windows = [dict(event_id='a', start_ms=0, end_ms=10000,
                         payload={'model_output': {'value': 100}}, quality={'status':'valid'}),

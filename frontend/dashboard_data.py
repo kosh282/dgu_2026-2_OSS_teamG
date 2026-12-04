@@ -218,8 +218,15 @@ def live_chart_data(windows, notes, duration, *, start_ms=0, display_score=None)
                      'time_label': clock(duration),
                      'text': f"이전 점수 유지 · {display_score['age_ms']/1000:.1f}초 전 측정"})
     elif display_score and display_score.get('state') == 'current' and display_score.get('value') is not None:
+        # 새 구간 이벤트 사이에도 마지막 유효값을 현재 시각까지 시각적으로 이어,
+        # 라이브 그래프의 끝점이 발행 간격마다 멈춰 보이지 않게 한다. 계약 이벤트는 수정하지 않는다.
+        anchor = display_score.get('window') or {}
+        anchor_time = max(start_ms, anchor.get('end_ms', duration))
         rows.append({'kind': 'current', 'time': duration / 1000, 'value': display_score['value'],
                      'time_label': clock(duration), 'text': '점수 카드와 같은 최신 구간 점수'})
+        rows.append({'kind': 'live', 'time': anchor_time / 1000,
+                     'end': duration / 1000, 'value': display_score['value'],
+                     'time_label': clock(duration), 'text': '현재 관측 점수 · 마지막 유효 구간 유지'})
     return pd.DataFrame(rows, columns=['kind', 'time', 'end', 'value', 'sequence', 'time_label', 'text'])
 
 
@@ -297,6 +304,13 @@ def live_chart_spec(*, low_score=False):
              'encoding': {'x': x, 'y': y,
                           'tooltip': [{'field': 'time_label', 'type': 'nominal', 'title': '표시 시각'},
                                       {'field': 'value', 'type': 'quantitative', 'title': '현재 표시 점수'},
+                                      {'field': 'text', 'type': 'nominal', 'title': '상태'}]}},
+            {'transform': [{'filter': "datum.kind === 'live'"}],
+             'mark': {'type': 'line', 'color': line_color, 'strokeWidth': 2,
+                      'point': {'filled': True, 'size': 55}},
+             'encoding': {'x': x, 'x2': {'field': 'end'}, 'y': y,
+                          'tooltip': [{'field': 'time_label', 'type': 'nominal', 'title': '표시 시각'},
+                                      {'field': 'value', 'type': 'quantitative', 'title': '현재 관측 점수'},
                                       {'field': 'text', 'type': 'nominal', 'title': '상태'}]}},
             {'transform': [{'filter': "datum.kind === 'held'"}],
              'mark': {'type': 'point', 'shape': 'diamond', 'filled': True, 'color': '#b26a00', 'size': 90},
